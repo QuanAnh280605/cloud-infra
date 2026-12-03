@@ -4,7 +4,7 @@ replicaCount: 1
 image:
   repository: ghcr.io/thanqpham/ai-semantic-layer-frontend
   pullPolicy: Always
-  tag: "13ecef7"
+  tag: "dd49905"
 
 serviceAccount:
   create: true
