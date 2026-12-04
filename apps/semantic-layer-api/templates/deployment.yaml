@@ -6,7 +6,9 @@ metadata:
   labels:
     {{- include "semantic-layer-api.labels" . | nindent 4 }}
 spec:
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "semantic-layer-api.selectorLabels" . | nindent 6 }}
