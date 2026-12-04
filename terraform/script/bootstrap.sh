@@ -80,8 +80,11 @@ kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 # 2. Traefik kết thúc TLS ở Ingress; argocd-server dùng HTTP bên trong cụm.
 kubectl patch configmap argocd-cmd-params-cm -n argocd --type merge -p '{"data":{"server.insecure":"true"}}'
+# 3. Giảm chu kỳ quét Git của ArgoCD từ 3 phút (180s) xuống 1 phút (60s).
+kubectl patch configmap argocd-cm -n argocd --type merge -p '{"data":{"timeout.reconciliation":"60s"}}'
 
 kubectl rollout restart deployment argocd-server -n argocd
+kubectl rollout restart statefulset argocd-application-controller -n argocd
 
 echo "=========================================================="
 echo "⏳ Chờ ArgoCD Server sẵn sàng..."
